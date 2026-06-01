@@ -1,0 +1,7 @@
+{
+  "name": "global-xi-ionic",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
