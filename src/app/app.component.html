@@ -1,3 +1,18 @@
+<!-- src/app/app.component.html -->
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <ion-tabs>
+    <ion-tab-bar slot="bottom">
+
+      <ion-tab-button tab="teams" href="/teams">
+        <ion-icon name="shield-outline"></ion-icon>
+        <ion-label>Seleções</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button tab="players" href="/players">
+        <ion-icon name="people-outline"></ion-icon>
+        <ion-label>Jogadores</ion-label>
+      </ion-tab-button>
+
+    </ion-tab-bar>
+  </ion-tabs>
 </ion-app>

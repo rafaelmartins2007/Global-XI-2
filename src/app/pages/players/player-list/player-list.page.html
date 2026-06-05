@@ -1,0 +1,77 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>👥 Jogadores</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      [(ngModel)]="searchTerm"
+      placeholder="Pesquisar por nome, posição ou seleção..."
+      animated>
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Botões de ordenação -->
+  <div class="sort-bar ion-padding-horizontal ion-padding-top">
+    <ion-button size="small" fill="outline" color="success" (click)="toggleSortGoals()">
+      <ion-icon [name]="sortIcon(sortGoals)" slot="start"></ion-icon>
+      Golos
+    </ion-button>
+    <ion-button size="small" fill="outline" color="medium" (click)="toggleSortGames()">
+      <ion-icon [name]="sortIcon(sortGames)" slot="start"></ion-icon>
+      Caps
+    </ion-button>
+  </div>
+
+  @if (loading()) {
+    <div class="ion-text-center ion-padding-top">
+      <ion-spinner name="crescent" color="success"></ion-spinner>
+    </div>
+  }
+
+  <ion-list>
+    @for (player of filteredPlayers; track player.id) {
+      <ion-item>
+        <ion-avatar slot="start">
+          <img [src]="player.fotoUrl" alt="{{ player.name }}" style="object-fit:cover;">
+        </ion-avatar>
+
+        <ion-label>
+          <h2>
+            <strong>#{{ player.number }}</strong> {{ player.name }}
+            @if (player.isStartingXI) {
+              <ion-badge color="success" class="xi-badge">XI</ion-badge>
+            }
+          </h2>
+          <p>{{ player.position }} · {{ player.birthDate | age }} anos</p>
+          <p>🏳️ {{ teams[player.teamId]?.country ?? '—' }} · {{ player.club }}</p>
+          <p>⚽ {{ player.goals }} golos · 🎽 {{ player.caps }} caps</p>
+        </ion-label>
+
+        <div slot="end" class="item-actions">
+          <ion-button fill="clear" color="warning" (click)="goToEdit(player.id!)">
+            <ion-icon name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" color="danger" (click)="confirmarDelete(player.id!)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-item>
+    }
+
+    @if (!loading() && filteredPlayers.length === 0) {
+      <ion-item>
+        <ion-label class="ion-text-center">Nenhum jogador encontrado.</ion-label>
+      </ion-item>
+    }
+  </ion-list>
+
+</ion-content>
+
+<ion-fab slot="fixed" vertical="bottom" horizontal="end">
+  <ion-fab-button color="success" (click)="goToNew()">
+    <ion-icon name="add-outline"></ion-icon>
+  </ion-fab-button>
+</ion-fab>

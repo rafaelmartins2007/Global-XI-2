@@ -1,0 +1,65 @@
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.team-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  margin: 0;
+}
+
+.card-top-bar {
+  background: var(--ion-color-success);
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.card-body-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.team-flag {
+  width: 100px;
+  max-height: 80px;
+  object-fit: contain;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.team-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.team-coach {
+  color: var(--ion-color-medium);
+  margin: 4px 0 8px;
+  font-size: 0.9rem;
+}
+
+.ranking-badge {
+  font-size: 0.85rem;
+  padding: 4px 10px;
+}
+
+.card-footer-actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px 12px;
+  background: var(--ion-color-light);
+  gap: 6px;
+}

@@ -1,0 +1,16 @@
+.sort-bar {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+.xi-badge {
+  margin-left: 6px;
+  font-size: 0.65rem;
+  vertical-align: middle;
+}
+
+.item-actions {
+  display: flex;
+  flex-direction: column;
+}

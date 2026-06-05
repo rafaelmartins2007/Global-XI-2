@@ -1,2 +1,95 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+/* =====================================================
+   Global XI — Tema Ionic personalizado
+   ===================================================== */
+
+:root {
+  /* Cor principal: verde futebol */
+  --ion-color-primary:         #16a34a;
+  --ion-color-primary-rgb:     22, 163, 74;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade:   #138f41;
+  --ion-color-primary-tint:    #2db55c;
+
+  /* Success = mesmo verde */
+  --ion-color-success:         #16a34a;
+  --ion-color-success-rgb:     22, 163, 74;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade:   #138f41;
+  --ion-color-success-tint:    #2db55c;
+
+  /* Warning: âmbar */
+  --ion-color-warning:         #d97706;
+  --ion-color-warning-rgb:     217, 119, 6;
+  --ion-color-warning-contrast: #ffffff;
+  --ion-color-warning-contrast-rgb: 255, 255, 255;
+  --ion-color-warning-shade:   #bf6a05;
+  --ion-color-warning-tint:    #e08520;
+
+  /* Danger: vermelho */
+  --ion-color-danger:          #dc2626;
+  --ion-color-danger-rgb:      220, 38, 38;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade:    #c22222;
+  --ion-color-danger-tint:     #e03c3c;
+
+  /* Dark */
+  --ion-color-dark:            #14532d;
+  --ion-color-dark-rgb:        20, 83, 45;
+  --ion-color-dark-contrast:   #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade:      #113f24;
+  --ion-color-dark-tint:       #1e6b3c;
+
+  /* Medium / Light */
+  --ion-color-medium:          #4b7c5e;
+  --ion-color-medium-rgb:      75, 124, 94;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-shade:    #406b52;
+  --ion-color-medium-tint:     #5d8e70;
+
+  --ion-color-light:           #f0fdf4;
+  --ion-color-light-rgb:       240, 253, 244;
+  --ion-color-light-contrast:  #14532d;
+  --ion-color-light-shade:     #d4f5de;
+  --ion-color-light-tint:      #ffffff;
+
+  /* Fundo geral: verde muito claro */
+  --ion-background-color:      #f0fdf4;
+  --ion-background-color-rgb:  240, 253, 244;
+
+  --ion-text-color:            #14532d;
+  --ion-text-color-rgb:        20, 83, 45;
+
+  --ion-card-background:       #ffffff;
+}
+
+/* =====================================================
+   Dark Mode
+   ===================================================== */
+@media (prefers-color-scheme: dark) {
+  body {
+    --ion-background-color:       #052e16;
+    --ion-background-color-rgb:   5, 46, 22;
+    --ion-text-color:             #dcfce7;
+    --ion-text-color-rgb:         220, 252, 231;
+    --ion-card-background:        #0f3d22;
+    --ion-color-medium:           #86efac;
+    --ion-toolbar-background:     #14532d;
+    --ion-item-background:        #0f3d22;
+    --ion-tab-bar-background:     #0f3d22;
+  }
+}
+
+/* =====================================================
+   Estilos globais
+   ===================================================== */
+ion-toolbar {
+  --border-color: transparent;
+}
+
+ion-tab-bar {
+  border-top: 1px solid rgba(22, 163, 74, 0.2);
+}

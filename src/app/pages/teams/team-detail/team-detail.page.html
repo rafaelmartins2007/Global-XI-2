@@ -1,0 +1,84 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/teams"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ team()?.country ?? 'Detalhes' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToEdit()">
+        <ion-icon name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="confirmarDelete()" color="danger">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  @if (loading()) {
+    <div class="ion-text-center ion-padding-top">
+      <ion-spinner name="crescent" color="success"></ion-spinner>
+    </div>
+  }
+
+  @if (team(); as t) {
+    <!-- Cabeçalho da seleção -->
+    <div class="team-hero">
+      <ion-img [src]="t.flagUrl" class="hero-flag"></ion-img>
+      <h1>{{ t.country }}</h1>
+      <ion-badge color="light" class="conf-badge">{{ t.confederation }}</ion-badge>
+      <p class="coach-name">🧑‍💼 {{ t.coach }}</p>
+      <ion-badge color="dark">FIFA #{{ t.fifaRanking }}</ion-badge>
+    </div>
+
+    <!-- Segmento Titulares / Suplentes -->
+    <ion-segment [(ngModel)]="segmento" color="success" class="ion-margin">
+      <ion-segment-button value="titulares">
+        <ion-label>Titulares ({{ starters.length }})</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="suplentes">
+        <ion-label>Suplentes ({{ substitutes.length }})</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <!-- Botões de ordenação -->
+    <div class="sort-bar">
+      <ion-button size="small" fill="outline" color="success" (click)="toggleSortGoals()">
+        <ion-icon [name]="sortIcon(sortGoals)" slot="start"></ion-icon>
+        Golos
+      </ion-button>
+      <ion-button size="small" fill="outline" color="medium" (click)="toggleSortGames()">
+        <ion-icon [name]="sortIcon(sortGames)" slot="start"></ion-icon>
+        Caps
+      </ion-button>
+    </div>
+
+    <!-- Lista de jogadores -->
+    <ion-list>
+      @for (player of (segmento === 'titulares' ? starters : substitutes); track player.id) {
+        <ion-item button (click)="goToPlayer(player.id!)">
+          <ion-avatar slot="start">
+            <img [src]="player.fotoUrl" alt="{{ player.name }}" style="object-fit:cover;">
+          </ion-avatar>
+          <ion-label>
+            <h2><strong>#{{ player.number }}</strong> {{ player.name }}</h2>
+            <p>{{ player.position }} · {{ player.birthDate | age }} anos</p>
+          </ion-label>
+          <div slot="end" class="stats-end">
+            <span>⚽ {{ player.goals }}</span>
+            <span>🎽 {{ player.caps }}</span>
+          </div>
+        </ion-item>
+      }
+
+      @if ((segmento === 'titulares' ? starters : substitutes).length === 0) {
+        <ion-item>
+          <ion-label class="ion-text-center">Sem jogadores nesta categoria.</ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  }
+
+</ion-content>

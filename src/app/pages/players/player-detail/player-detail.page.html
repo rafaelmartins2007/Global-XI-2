@@ -1,0 +1,82 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/players"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ player()?.name ?? 'Jogador' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToEdit()">
+        <ion-icon name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="confirmarDelete()" color="danger">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  @if (loading()) {
+    <div class="ion-text-center ion-padding-top">
+      <ion-spinner name="crescent" color="success"></ion-spinner>
+    </div>
+  }
+
+  @if (player(); as p) {
+    <!-- Cabeçalho do jogador -->
+    <div class="player-hero">
+      <img [src]="p.fotoUrl" alt="{{ p.name }}" class="player-photo">
+      <div class="player-number">#{{ p.number }}</div>
+      <h1>{{ p.name }}</h1>
+      <ion-badge color="success">{{ p.position }}</ion-badge>
+      @if (p.isStartingXI) {
+        <ion-badge color="warning" class="ion-margin-start">Titular XI</ion-badge>
+      }
+      @if (team(); as t) {
+        <p class="team-name">🏳️ {{ t.country }}</p>
+      }
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span class="stat-value">{{ p.goals }}</span>
+        <span class="stat-label">Golos</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-value">{{ p.caps }}</span>
+        <span class="stat-label">Caps</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-value">{{ p.birthDate | age }}</span>
+        <span class="stat-label">Anos</span>
+      </div>
+    </div>
+
+    <!-- Detalhes -->
+    <ion-list class="ion-margin-top">
+      <ion-item>
+        <ion-label>
+          <p>Clube</p>
+          <h3>{{ p.club }}</h3>
+        </ion-label>
+      </ion-item>
+      <ion-item>
+        <ion-label>
+          <p>Data de nascimento</p>
+          <h3>{{ p.birthDate }}</h3>
+        </ion-label>
+      </ion-item>
+      @if (team(); as t) {
+        <ion-item>
+          <ion-label>
+            <p>Seleção nacional</p>
+            <h3>{{ t.country }} ({{ t.confederation }})</h3>
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  }
+
+</ion-content>
