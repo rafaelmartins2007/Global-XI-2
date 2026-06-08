@@ -1,12 +1,13 @@
 <ion-header>
   <ion-toolbar color="success">
-    <ion-title class="fw-bold">⚽ Seleções Nacionais</ion-title>
-    <ion-buttons slot="end">
-      <ion-button (click)="goToNew()" fill="solid" color="light" class="ion-margin-end">
-        <ion-icon name="add-circle-outline" slot="start"></ion-icon>
-        Nova Seleção
-      </ion-button>
-    </ion-buttons>
+    <ion-title class="fw-bold">Seleções Nacionais</ion-title>
+  </ion-toolbar>
+    <ion-toolbar>
+    <ion-searchbar
+      [(ngModel)]="searchTerm"
+      placeholder="Pesquisar por seleção, treinador ou confederação..."
+      animated>
+    </ion-searchbar>
   </ion-toolbar>
 </ion-header>
 
@@ -19,12 +20,11 @@
     </div>
   }
 
-  <!-- Grelha de cards igual ao Angular (3 colunas em ecrã grande) -->
+  <!-- Grelha de seleções -->
   <div class="cards-grid">
-    @for (team of teams(); track team.id) {
+    @for (team of filteredTeams; track team.id) {
       <ion-card class="team-card">
 
-        <!-- Faixa verde no topo com a confederação -->
         <div class="card-top-bar">{{ team.confederation }}</div>
 
         <ion-card-content class="card-body-center">
@@ -34,7 +34,6 @@
           <ion-badge color="dark" class="ranking-badge">FIFA #{{ team.fifaRanking }}</ion-badge>
         </ion-card-content>
 
-        <!-- Rodapé com botões igual ao Angular -->
         <div class="card-footer-actions">
           <ion-button fill="outline" color="success" size="small" (click)="goToDetail(team.id!)">
             Ver detalhes
@@ -58,4 +57,17 @@
     </div>
   }
 
+  @if (!loading() && teams().length > 0 && filteredTeams.length === 0) {
+    <div class="ion-text-center ion-padding">
+      <h4>Nenhuma seleção encontrada</h4>
+      <p>Experimenta pesquisar por outro nome, treinador ou confederação.</p>
+    </div>
+  }
+
 </ion-content>
+
+<ion-fab slot="fixed" vertical="bottom" horizontal="end">
+  <ion-fab-button color="success" (click)="goToNew()">
+    <ion-icon name="add-outline"></ion-icon>
+  </ion-fab-button>
+</ion-fab>

@@ -35,3 +35,235 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* =====================================================
+   Global XI — acabamento visual
+   ===================================================== */
+
+:root {
+  --app-surface: #ffffff;
+  --app-surface-muted: #ecfdf3;
+  --app-border: rgba(20, 83, 45, 0.12);
+  --app-shadow-soft: 0 10px 28px rgba(20, 83, 45, 0.12);
+  --app-shadow-card: 0 12px 30px rgba(20, 83, 45, 0.14);
+  --app-radius: 8px;
+}
+
+body {
+  background: var(--ion-background-color);
+}
+
+ion-content {
+  --background: #ffffff;
+}
+
+ion-toolbar {
+  --background: linear-gradient(135deg, #15803d 0%, #16a34a 52%, #22c55e 100%);
+  --color: #ffffff;
+  --border-color: transparent;
+  --min-height: 60px;
+  box-shadow: 0 8px 24px rgba(20, 83, 45, 0.2);
+}
+
+ion-title {
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+ion-searchbar {
+  --background: rgba(255, 255, 255, 0.95);
+  --border-radius: var(--app-radius);
+  --box-shadow: 0 8px 18px rgba(20, 83, 45, 0.12);
+  --color: var(--ion-text-color);
+  --placeholder-color: var(--ion-color-medium);
+  padding-top: 10px;
+  padding-bottom: 12px;
+}
+
+ion-list {
+  background: transparent;
+  border-radius: var(--app-radius);
+  padding: 8px 12px 18px;
+}
+
+ion-item {
+  --background: #ffffff;
+  --color: #111827;
+  --border-color: rgba(20, 83, 45, 0.1);
+  --inner-padding-end: 14px;
+  --padding-start: 14px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  margin-bottom: 10px;
+  box-shadow: 0 8px 18px rgba(20, 83, 45, 0.08);
+}
+
+ion-button {
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+ion-button[fill='solid'] {
+  --box-shadow: 0 9px 18px rgba(20, 83, 45, 0.18);
+}
+
+ion-button[fill='outline'] {
+  --border-width: 1.5px;
+  --background-hover: rgba(22, 163, 74, 0.08);
+}
+
+ion-badge {
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+ion-avatar {
+  width: 54px;
+  height: 54px;
+  border: 2px solid rgba(22, 163, 74, 0.18);
+  box-shadow: 0 8px 16px rgba(20, 83, 45, 0.12);
+}
+
+ion-fab-button {
+  --box-shadow: 0 14px 28px rgba(20, 83, 45, 0.25);
+}
+
+ion-tab-bar {
+  --background: #ffffff;
+  --border: 1px solid rgba(22, 163, 74, 0.16);
+  height: 68px;
+  box-shadow: 0 -10px 24px rgba(20, 83, 45, 0.12);
+}
+
+ion-tab-button {
+  --color: var(--ion-color-medium);
+  --color-selected: var(--ion-color-success);
+  font-weight: 700;
+}
+
+ion-segment {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  padding: 4px;
+}
+
+ion-segment-button {
+  --border-radius: 6px;
+  --indicator-color: var(--ion-color-success);
+  min-height: 42px;
+  font-weight: 800;
+  text-transform: none;
+}
+
+ion-alert {
+  --background: #ffffff;
+  --color: #111827;
+
+  .alert-wrapper {
+    background: #ffffff;
+  }
+
+  .alert-title,
+  .alert-radio-label,
+  .alert-checkbox-label {
+    color: #111827;
+  }
+
+  .alert-radio-icon,
+  .alert-checkbox-icon {
+    border-color: #9ca3af;
+  }
+
+  [aria-checked='true'] .alert-radio-label,
+  [aria-checked='true'] .alert-checkbox-label {
+    color: #111827;
+  }
+
+  [aria-checked='true'] .alert-radio-icon {
+    border-color: var(--ion-color-success);
+  }
+
+  [aria-checked='true'] .alert-radio-inner,
+  [aria-checked='true'] .alert-checkbox-icon {
+    background: var(--ion-color-success);
+    border-color: var(--ion-color-success);
+  }
+
+  .alert-button {
+    color: var(--ion-color-success);
+  }
+}
+
+.alert-wrapper,
+.alert-head,
+.alert-radio-group,
+.alert-checkbox-group,
+.alert-button-group {
+  background: #ffffff !important;
+  color: #111827 !important;
+}
+
+.alert-title,
+.alert-sub-title,
+.alert-message,
+.alert-radio-label,
+.alert-checkbox-label {
+  color: #111827 !important;
+  opacity: 1 !important;
+}
+
+.alert-radio-button,
+.alert-checkbox-button {
+  color: #111827 !important;
+  opacity: 1 !important;
+}
+
+.alert-radio-button[aria-checked='false'] .alert-radio-label,
+.alert-checkbox-button[aria-checked='false'] .alert-checkbox-label {
+  color: #111827 !important;
+  opacity: 1 !important;
+}
+
+.alert-radio-icon,
+.alert-checkbox-icon {
+  border-color: #6b7280 !important;
+}
+
+.alert-radio-button[aria-checked='true'] .alert-radio-icon {
+  border-color: var(--ion-color-success) !important;
+}
+
+.alert-radio-button[aria-checked='true'] .alert-radio-inner,
+.alert-checkbox-button[aria-checked='true'] .alert-checkbox-icon {
+  background: var(--ion-color-success) !important;
+  border-color: var(--ion-color-success) !important;
+}
+
+.alert-button {
+  color: var(--ion-color-success) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --app-surface: #ffffff;
+    --app-surface-muted: #f3f4f6;
+    --app-border: rgba(20, 83, 45, 0.12);
+    --app-shadow-soft: 0 10px 28px rgba(20, 83, 45, 0.12);
+    --app-shadow-card: 0 12px 30px rgba(20, 83, 45, 0.14);
+  }
+
+  ion-content {
+    --background: #ffffff;
+  }
+
+  ion-item,
+  ion-searchbar,
+  ion-tab-bar,
+  ion-segment {
+    --background: #ffffff;
+    --color: #111827;
+  }
+}

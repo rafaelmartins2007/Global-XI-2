@@ -24,7 +24,7 @@
   }
 
   @if (player(); as p) {
-    <!-- Cabeçalho do jogador -->
+    <!-- Dados principais do jogador -->
     <div class="player-hero">
       <img [src]="p.fotoUrl" alt="{{ p.name }}" class="player-photo">
       <div class="player-number">#{{ p.number }}</div>
@@ -34,11 +34,11 @@
         <ion-badge color="warning" class="ion-margin-start">Titular XI</ion-badge>
       }
       @if (team(); as t) {
-        <p class="team-name">🏳️ {{ t.country }}</p>
+        <p class="team-name">{{ t.country }}</p>
       }
     </div>
 
-    <!-- Stats -->
+    <!-- Estatísticas principais -->
     <div class="stats-grid">
       <div class="stat-box">
         <span class="stat-value">{{ p.goals }}</span>
@@ -54,7 +54,7 @@
       </div>
     </div>
 
-    <!-- Detalhes -->
+    <!-- Informação complementar -->
     <ion-list class="ion-margin-top">
       <ion-item>
         <ion-label>

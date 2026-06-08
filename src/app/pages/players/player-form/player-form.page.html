@@ -9,12 +9,15 @@
 
 <ion-content class="ion-padding">
 
-  <ion-list>
+  <section class="edit-card">
+    <h1>{{ id ? 'Editar Jogador' : 'Novo Jogador' }}</h1>
 
-    <ion-item>
+    <ion-list class="player-form-grid">
+
+    <ion-item class="field-wide">
       <ion-input
         label="Nome *"
-        labelPlacement="floating"
+        labelPlacement="stacked"
         [value]="player().name"
         (ionInput)="set({ name: $event.detail.value! })"
         placeholder="ex: Cristiano Ronaldo">
@@ -24,7 +27,7 @@
     <ion-item>
       <ion-select
         label="Posição *"
-        labelPlacement="floating"
+        labelPlacement="stacked"
         [value]="player().position"
         (ionChange)="set({ position: $event.detail.value })">
         @for (pos of posicoes; track pos) {
@@ -36,7 +39,7 @@
     <ion-item>
       <ion-input
         label="Número de camisola *"
-        labelPlacement="floating"
+        labelPlacement="stacked"
         type="number"
         [value]="player().number"
         (ionInput)="set({ number: +$event.detail.value! })"
@@ -47,7 +50,7 @@
     <ion-item>
       <ion-select
         label="Seleção *"
-        labelPlacement="floating"
+        labelPlacement="stacked"
         [value]="player().teamId"
         (ionChange)="set({ teamId: $event.detail.value })">
         @for (team of teams(); track team.id) {
@@ -56,10 +59,35 @@
       </ion-select>
     </ion-item>
 
+    <ion-item class="field-wide toggle-row">
+      <ion-toggle
+        color="success"
+        [checked]="player().isStartingXI"
+        (ionChange)="set({ isStartingXI: $event.detail.checked })">
+        Titular
+      </ion-toggle>
+    </ion-item>
+
+    <ion-item class="field-wide">
+      <ion-input
+        label="URL da fotografia"
+        labelPlacement="stacked"
+        [value]="player().fotoUrl"
+        (ionInput)="set({ fotoUrl: $event.detail.value! })"
+        placeholder="https://...">
+      </ion-input>
+    </ion-item>
+
+    @if (player().fotoUrl) {
+      <div class="photo-preview field-wide">
+        <img [src]="player().fotoUrl" alt="foto" class="preview-img">
+      </div>
+    }
+
     <ion-item>
       <ion-input
         label="Clube"
-        labelPlacement="floating"
+        labelPlacement="stacked"
         [value]="player().club"
         (ionInput)="set({ club: $event.detail.value! })"
         placeholder="ex: Al-Nassr">
@@ -69,7 +97,7 @@
     <ion-item>
       <ion-input
         label="Data de nascimento"
-        labelPlacement="floating"
+        labelPlacement="stacked"
         type="date"
         [value]="player().birthDate"
         (ionInput)="set({ birthDate: $event.detail.value! })">
@@ -79,7 +107,7 @@
     <ion-item>
       <ion-input
         label="Golos internacionais"
-        labelPlacement="floating"
+        labelPlacement="stacked"
         type="number"
         [value]="player().goals"
         (ionInput)="set({ goals: +$event.detail.value! })">
@@ -89,50 +117,24 @@
     <ion-item>
       <ion-input
         label="Caps (jogos internacionais)"
-        labelPlacement="floating"
+        labelPlacement="stacked"
         type="number"
         [value]="player().caps"
         (ionInput)="set({ caps: +$event.detail.value! })">
       </ion-input>
     </ion-item>
 
-    <ion-item>
-      <ion-input
-        label="URL da foto"
-        labelPlacement="floating"
-        [value]="player().fotoUrl"
-        (ionInput)="set({ fotoUrl: $event.detail.value! })"
-        placeholder="https://...">
-      </ion-input>
-    </ion-item>
+    </ion-list>
 
-    <ion-item>
-      <ion-toggle
-        color="success"
-        [checked]="player().isStartingXI"
-        (ionChange)="set({ isStartingXI: $event.detail.checked })">
-        Titular no XI provável
-      </ion-toggle>
-    </ion-item>
-
-  </ion-list>
-
-  <!-- Pré-visualização da foto -->
-  @if (player().fotoUrl) {
-    <div class="photo-preview">
-      <p>Pré-visualização:</p>
-      <img [src]="player().fotoUrl" alt="foto" class="preview-img">
+    <div class="form-actions">
+      <ion-button expand="block" color="success" (click)="onSubmit()" [disabled]="loading()">
+        @if (loading()) { <ion-spinner name="crescent"></ion-spinner> }
+        @else { {{ id ? 'Guardar alterações' : 'Criar Jogador' }} }
+      </ion-button>
+      <ion-button expand="block" fill="outline" color="medium" (click)="onCancel()">
+        Cancelar
+      </ion-button>
     </div>
-  }
-
-  <div class="form-actions">
-    <ion-button expand="block" color="success" (click)="onSubmit()" [disabled]="loading()">
-      @if (loading()) { <ion-spinner name="crescent"></ion-spinner> }
-      @else { {{ id ? 'Guardar alterações' : 'Criar Jogador' }} }
-    </ion-button>
-    <ion-button expand="block" fill="outline" color="medium" (click)="onCancel()">
-      Cancelar
-    </ion-button>
-  </div>
+  </section>
 
 </ion-content>

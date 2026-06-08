@@ -21,6 +21,7 @@ import { Team } from '../../../models/team';
 export class TeamFormPage implements OnInit {
   id: string | null = null;
   loading = signal(false);
+  submitted = false;
 
   team = signal<Team>({
     country: '', confederation: '', coach: '', fifaRanking: 0, flagUrl: ''
@@ -46,11 +47,10 @@ export class TeamFormPage implements OnInit {
     this.team.set({ ...this.team(), ...field });
   }
 
-  // Validação: campos obrigatórios, ranking e URL
+  // Valida campos obrigatórios, ranking e URL da bandeira.
   private async validar(): Promise<boolean> {
     const t = this.team();
 
-    // Validação: campos obrigatórios não podem estar vazios
     if (!t.country.trim() || !t.confederation.trim() || !t.coach.trim() || !t.fifaRanking) {
       const alert = await this.alertCtrl.create({
         header: 'Campos obrigatórios',
@@ -61,7 +61,6 @@ export class TeamFormPage implements OnInit {
       return false;
     }
 
-    // Validação: ranking FIFA entre 1 e 211
     if (t.fifaRanking < 1 || t.fifaRanking > 211) {
       const alert = await this.alertCtrl.create({
         header: 'Ranking inválido',
@@ -72,7 +71,6 @@ export class TeamFormPage implements OnInit {
       return false;
     }
 
-    // Validação: URL da bandeira tem de começar por http (se preenchida)
     if (t.flagUrl && !t.flagUrl.trim().startsWith('http')) {
       const alert = await this.alertCtrl.create({
         header: 'URL inválido',
@@ -87,11 +85,12 @@ export class TeamFormPage implements OnInit {
   }
 
   async onSubmit() {
-    // Executar validações antes de continuar
+    this.submitted = true;
+
     const valido = await this.validar();
     if (!valido) return;
 
-    // Validação: nome duplicado (ignora a própria equipa ao editar)
+    // Evita criar duas seleções com o mesmo nome.
     this.api.getTeams().subscribe(async (teams) => {
       const nomesExistentes = teams.filter(t => t.id !== this.id);
       const duplicado = nomesExistentes.some(
@@ -115,7 +114,7 @@ export class TeamFormPage implements OnInit {
 
       action.subscribe(() => {
         this.loading.set(false);
-        this.navCtrl.navigateBack('/teams');
+        this.navCtrl.navigateRoot('/teams');
       });
     });
   }

@@ -1,8 +1,9 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { NavController, AlertController, IonHeader, IonToolbar, IonTitle, IonContent,
-  IonButtons, IonBackButton, IonButton, IonIcon, IonCard, IonCardContent,
-  IonImg, IonBadge, IonList, IonItem, IonLabel, IonSpinner } from '@ionic/angular/standalone';
+import {
+  NavController, AlertController, IonHeader, IonToolbar, IonTitle, IonContent,
+  IonButtons, IonBackButton, IonButton, IonIcon, IonBadge, IonList, IonItem, IonLabel, IonSpinner
+} from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { createOutline, trashOutline } from 'ionicons/icons';
 import { ApiService } from '../../../services/api';
@@ -18,13 +19,13 @@ import { AgePipe } from '../../../pipes/age.pipe';
   imports: [
     AgePipe,
     IonHeader, IonToolbar, IonTitle, IonContent, IonButtons, IonBackButton,
-    IonButton, IonIcon, IonCard, IonCardContent, IonImg, IonBadge,
+    IonButton, IonIcon, IonBadge,
     IonList, IonItem, IonLabel, IonSpinner,
   ],
 })
 export class PlayerDetailPage implements OnInit {
   player = signal<Player | null>(null);
-  team   = signal<Team | null>(null);
+  team = signal<Team | null>(null);
   loading = signal(true);
 
   constructor(

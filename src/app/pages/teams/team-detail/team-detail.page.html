@@ -24,16 +24,16 @@
   }
 
   @if (team(); as t) {
-    <!-- Cabeçalho da seleção -->
+    <!-- Dados principais da seleção -->
     <div class="team-hero">
       <ion-img [src]="t.flagUrl" class="hero-flag"></ion-img>
       <h1>{{ t.country }}</h1>
       <ion-badge color="light" class="conf-badge">{{ t.confederation }}</ion-badge>
-      <p class="coach-name">🧑‍💼 {{ t.coach }}</p>
+      <p class="coach-name">Treinador: {{ t.coach }}</p>
       <ion-badge color="dark">FIFA #{{ t.fifaRanking }}</ion-badge>
     </div>
 
-    <!-- Segmento Titulares / Suplentes -->
+    <!-- Alterna entre titulares e suplentes -->
     <ion-segment [(ngModel)]="segmento" color="success" class="ion-margin">
       <ion-segment-button value="titulares">
         <ion-label>Titulares ({{ starters.length }})</ion-label>
@@ -43,19 +43,29 @@
       </ion-segment-button>
     </ion-segment>
 
-    <!-- Botões de ordenação -->
+    <!-- Ordenação dos jogadores da seleção -->
     <div class="sort-bar">
-      <ion-button size="small" fill="outline" color="success" (click)="toggleSortGoals()">
+      <ion-button
+        size="small"
+        fill="outline"
+        color="medium"
+        [class.sort-active]="sortGoals !== null"
+        (click)="toggleSortGoals()">
         <ion-icon [name]="sortIcon(sortGoals)" slot="start"></ion-icon>
         Golos
       </ion-button>
-      <ion-button size="small" fill="outline" color="medium" (click)="toggleSortGames()">
+      <ion-button
+        size="small"
+        fill="outline"
+        color="medium"
+        [class.sort-active]="sortGames !== null"
+        (click)="toggleSortGames()">
         <ion-icon [name]="sortIcon(sortGames)" slot="start"></ion-icon>
         Caps
       </ion-button>
     </div>
 
-    <!-- Lista de jogadores -->
+    <!-- Jogadores da seleção -->
     <ion-list>
       @for (player of (segmento === 'titulares' ? starters : substitutes); track player.id) {
         <ion-item button (click)="goToPlayer(player.id!)">
@@ -67,8 +77,8 @@
             <p>{{ player.position }} · {{ player.birthDate | age }} anos</p>
           </ion-label>
           <div slot="end" class="stats-end">
-            <span>⚽ {{ player.goals }}</span>
-            <span>🎽 {{ player.caps }}</span>
+            <span>Golos: {{ player.goals }}</span>
+            <span>Jogos: {{ player.caps }}</span>
           </div>
         </ion-item>
       }

@@ -2,8 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { NavController, AlertController, IonHeader, IonToolbar, IonTitle, IonContent,
-  IonButtons, IonBackButton, IonButton, IonIcon, IonCard, IonCardContent,
-  IonCardTitle, IonCardSubtitle, IonImg, IonBadge, IonSegment, IonSegmentButton,
+  IonButtons, IonBackButton, IonButton, IonIcon, IonImg, IonBadge, IonSegment, IonSegmentButton,
   IonLabel, IonList, IonItem, IonAvatar, IonSpinner } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { createOutline, trashOutline, addOutline, arrowUpOutline, arrowDownOutline, removeOutline } from 'ionicons/icons';
@@ -20,7 +19,7 @@ import { AgePipe } from '../../../pipes/age.pipe';
   imports: [
     FormsModule,
     IonHeader, IonToolbar, IonTitle, IonContent, IonButtons, IonBackButton,
-    IonButton, IonIcon, IonCard, IonCardContent, IonCardTitle, IonCardSubtitle,
+    IonButton, IonIcon,
     IonImg, IonBadge, IonSegment, IonSegmentButton, IonLabel,
     IonList, IonItem, IonAvatar, IonSpinner, AgePipe,
   ],
@@ -47,7 +46,12 @@ export class TeamDetailPage implements OnInit {
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
       this.api.getTeam(id).subscribe(t => { this.team.set(t); this.loading.set(false); });
-      this.api.getPlayersByTeam(id).subscribe(p => this.players.set(p));
+      // Carrega os jogadores desta seleção.
+      this.api.getPlayersByTeam(id).subscribe({
+        next: p => this.players.set(p),
+        // No MockAPI, 404 significa que não foram encontrados jogadores.
+        error: () => this.players.set([])
+      });
     }
   }
 
@@ -94,32 +98,42 @@ export class TeamDetailPage implements OnInit {
     const id = this.team()?.id;
     if (!id) return;
 
-    this.api.getPlayersByTeam(id).subscribe(async (players) => {
-      if (players.length > 0) {
-        const alert = await this.alertCtrl.create({
-          header: 'Não é possível remover',
-          message: `Esta seleção tem ${players.length} jogador(es). Remove os jogadores primeiro.`,
-          buttons: ['OK']
-        });
-        await alert.present();
-        return;
+    // Impede apagar uma seleção com jogadores associados.
+    this.api.getPlayersByTeam(id).subscribe({
+      next: async (players) => {
+        if (players.length > 0) {
+          const alert = await this.alertCtrl.create({
+            header: 'Não é possível remover',
+            message: `Esta seleção tem ${players.length} jogador(es). Remove os jogadores primeiro.`,
+            buttons: ['OK']
+          });
+          await alert.present();
+          return;
+        }
+        await this.mostrarAlertDelete(id);
+      },
+      error: async () => {
+        // No MockAPI, 404 significa que não foram encontrados jogadores.
+        await this.mostrarAlertDelete(id);
       }
-
-      const alert = await this.alertCtrl.create({
-        header: 'Remover Seleção',
-        message: 'Esta ação irá remover a seleção permanentemente.',
-        buttons: [
-          { text: 'Cancelar', role: 'cancel' },
-          {
-            text: 'Remover',
-            role: 'destructive',
-            handler: () => {
-              this.api.deleteTeam(id).subscribe(() => this.navCtrl.navigateBack('/teams'));
-            }
-          }
-        ]
-      });
-      await alert.present();
     });
+  }
+
+  private async mostrarAlertDelete(id: string) {
+    const alert = await this.alertCtrl.create({
+      header: 'Remover Seleção',
+      message: 'Esta ação irá remover a seleção permanentemente.',
+      buttons: [
+        { text: 'Cancelar', role: 'cancel' },
+        {
+          text: 'Remover',
+          role: 'destructive',
+          handler: () => {
+            this.api.deleteTeam(id).subscribe(() => this.navCtrl.navigateBack('/teams'));
+          }
+        }
+      ]
+    });
+    await alert.present();
   }
 }

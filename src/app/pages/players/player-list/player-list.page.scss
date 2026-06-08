@@ -1,7 +1,78 @@
+.searchbar-input,
+ion-searchbar {
+  --color: #111827;
+  --placeholder-color: #6b7280;
+  --placeholder-opacity: 1;
+  --icon-color: #9ca3af;
+  --clear-button-color: #9ca3af;
+}
+
 .sort-bar {
   display: flex;
   gap: 8px;
-  padding-bottom: 4px;
+  padding-bottom: 8px;
+  align-items: center;
+}
+
+.sort-active {
+  --ion-color-base: var(--ion-color-success);
+  --ion-color-contrast: #ffffff;
+  --ion-color-shade: var(--ion-color-success-shade);
+  --ion-color-tint: var(--ion-color-success-tint);
+  --background: var(--ion-color-success);
+  --border-color: var(--ion-color-success);
+  --color: #ffffff;
+}
+
+.sort-active::part(native) {
+  background: var(--ion-color-success);
+  border-color: var(--ion-color-success);
+  color: #ffffff;
+}
+
+ion-list {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+ion-item {
+  --min-height: 82px;
+}
+
+.player-item {
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.player-item:hover {
+  border-color: rgba(22, 163, 74, 0.28);
+  box-shadow: 0 12px 26px rgba(20, 83, 45, 0.14);
+  transform: translateY(-1px);
+}
+
+.starter-item {
+  --background: rgba(var(--ion-color-success-rgb), 0.06);
+  border-left: 3px solid var(--ion-color-success);
+}
+
+.player-item::part(native) {
+  align-items: center;
+}
+
+ion-label h2 {
+  color: #111827;
+  font-size: 1.02rem;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+ion-label p {
+  color: #374151;
+  margin-top: 3px;
+}
+
+ion-avatar img {
+  object-fit: cover;
 }
 
 .xi-badge {
@@ -12,5 +83,33 @@
 
 .item-actions {
   display: flex;
-  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding-left: 8px;
+}
+
+.item-actions ion-button {
+  min-height: 34px;
+  margin: 0;
+}
+
+.item-actions ion-button:last-child {
+  flex: 0 0 42px;
+}
+
+.item-actions ion-icon {
+  font-size: 18px;
+}
+
+@media (max-width: 420px) {
+  .item-actions {
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 4px;
+  }
+
+  .item-actions ion-button {
+    width: 100%;
+  }
 }

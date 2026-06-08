@@ -9,22 +9,25 @@
 
 <ion-content class="ion-padding">
 
-  <ion-list>
+  <section class="edit-card">
+    <h1>{{ id ? 'Editar Seleção' : 'Nova Seleção' }}</h1>
 
-    <ion-item>
+  <ion-list class="team-form-grid">
+
+    <ion-item [class.item-invalid]="submitted && !team().country.trim()">
       <ion-input
         label="País *"
-        labelPlacement="floating"
+        labelPlacement="stacked"
         [value]="team().country"
         (ionInput)="set({ country: $event.detail.value! })"
         placeholder="ex: Portugal">
       </ion-input>
     </ion-item>
 
-    <ion-item>
+    <ion-item [class.item-invalid]="submitted && !team().confederation.trim()">
       <ion-select
         label="Confederação *"
-        labelPlacement="floating"
+        labelPlacement="stacked"
         [value]="team().confederation"
         (ionChange)="set({ confederation: $event.detail.value })">
         @for (conf of confederacoes; track conf) {
@@ -33,20 +36,20 @@
       </ion-select>
     </ion-item>
 
-    <ion-item>
+    <ion-item [class.item-invalid]="submitted && !team().coach.trim()">
       <ion-input
         label="Selecionador *"
-        labelPlacement="floating"
+        labelPlacement="stacked"
         [value]="team().coach"
         (ionInput)="set({ coach: $event.detail.value! })"
         placeholder="ex: Roberto Martínez">
       </ion-input>
     </ion-item>
 
-    <ion-item>
+    <ion-item [class.item-invalid]="submitted && !team().fifaRanking">
       <ion-input
         label="Ranking FIFA *"
-        labelPlacement="floating"
+        labelPlacement="stacked"
         type="number"
         [value]="team().fifaRanking"
         (ionInput)="set({ fifaRanking: +$event.detail.value! })"
@@ -57,7 +60,7 @@
     <ion-item>
       <ion-input
         label="URL da Bandeira"
-        labelPlacement="floating"
+        labelPlacement="stacked"
         [value]="team().flagUrl"
         (ionInput)="set({ flagUrl: $event.detail.value! })"
         placeholder="https://...">
@@ -66,10 +69,8 @@
 
   </ion-list>
 
-  <!-- Pré-visualização da bandeira -->
   @if (team().flagUrl) {
-    <div class="flag-preview">
-      <p>Pré-visualização:</p>
+    <div class="flag-preview field-wide">
       <img [src]="team().flagUrl" alt="bandeira" class="preview-img">
     </div>
   }
@@ -83,5 +84,6 @@
       Cancelar
     </ion-button>
   </div>
+  </section>
 
 </ion-content>

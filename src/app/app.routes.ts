@@ -1,4 +1,3 @@
-// src/app/app.routes.ts
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
@@ -38,7 +37,7 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/players/player-form/player-form.page').then(m => m.PlayerFormPage)
   },
 
-  // Redirect
+  // Redireciona para a lista principal quando a rota não existe.
   { path: '', redirectTo: '/teams', pathMatch: 'full' },
   { path: '**', redirectTo: '/teams' },
 ];

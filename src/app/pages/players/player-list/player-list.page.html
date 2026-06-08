@@ -1,6 +1,6 @@
 <ion-header>
   <ion-toolbar color="success">
-    <ion-title>👥 Jogadores</ion-title>
+    <ion-title>Jogadores</ion-title>
   </ion-toolbar>
   <ion-toolbar>
     <ion-searchbar
@@ -13,13 +13,23 @@
 
 <ion-content>
 
-  <!-- Botões de ordenação -->
+  <!-- Ordenação dos jogadores -->
   <div class="sort-bar ion-padding-horizontal ion-padding-top">
-    <ion-button size="small" fill="outline" color="success" (click)="toggleSortGoals()">
+    <ion-button
+      size="small"
+      fill="outline"
+      color="medium"
+      [class.sort-active]="sortGoals !== null"
+      (click)="toggleSortGoals()">
       <ion-icon [name]="sortIcon(sortGoals)" slot="start"></ion-icon>
       Golos
     </ion-button>
-    <ion-button size="small" fill="outline" color="medium" (click)="toggleSortGames()">
+    <ion-button
+      size="small"
+      fill="outline"
+      color="medium"
+      [class.sort-active]="sortGames !== null"
+      (click)="toggleSortGames()">
       <ion-icon [name]="sortIcon(sortGames)" slot="start"></ion-icon>
       Caps
     </ion-button>
@@ -33,7 +43,12 @@
 
   <ion-list>
     @for (player of filteredPlayers; track player.id) {
-      <ion-item>
+      <ion-item
+        button
+        detail="false"
+        class="player-item"
+        [class.starter-item]="player.isStartingXI"
+        (click)="goToDetail(player.id!)">
         <ion-avatar slot="start">
           <img [src]="player.fotoUrl" alt="{{ player.name }}" style="object-fit:cover;">
         </ion-avatar>
@@ -46,15 +61,24 @@
             }
           </h2>
           <p>{{ player.position }} · {{ player.birthDate | age }} anos</p>
-          <p>🏳️ {{ teams[player.teamId]?.country ?? '—' }} · {{ player.club }}</p>
-          <p>⚽ {{ player.goals }} golos · 🎽 {{ player.caps }} caps</p>
+          <p>Seleção: {{ teams[player.teamId]?.country }} </p>
+          <p>Clube: {{ player.club }}</p>
+          <p>Golos: {{ player.goals }} | Jogos: {{ player.caps }}</p>
         </ion-label>
 
         <div slot="end" class="item-actions">
-          <ion-button fill="clear" color="warning" (click)="goToEdit(player.id!)">
+          <ion-button
+            fill="clear"
+            color="warning"
+            aria-label="Editar jogador"
+            (click)="$event.stopPropagation(); goToEdit(player.id!)">
             <ion-icon name="create-outline"></ion-icon>
           </ion-button>
-          <ion-button fill="clear" color="danger" (click)="confirmarDelete(player.id!)">
+          <ion-button
+            fill="clear"
+            color="danger"
+            aria-label="Remover jogador"
+            (click)="$event.stopPropagation(); confirmarDelete(player.id!)">
             <ion-icon name="trash-outline"></ion-icon>
           </ion-button>
         </div>

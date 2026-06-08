@@ -1,24 +1,44 @@
+.searchbar-input,
+ion-searchbar {
+  --color: #111827;
+  --placeholder-color: #6b7280;
+  --placeholder-opacity: 1;
+  --icon-color: #9ca3af;
+  --clear-button-color: #9ca3af;
+}
+
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
+  gap: 18px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-bottom: 88px;
 }
 
 .team-card {
-  border-radius: 12px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  box-shadow: var(--app-shadow-card);
   margin: 0;
+  background: var(--app-surface);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.team-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px rgba(20, 83, 45, 0.18);
 }
 
 .card-top-bar {
-  background: var(--ion-color-success);
+  background: linear-gradient(135deg, #14532d 0%, var(--ion-color-success) 100%);
   color: #fff;
   text-align: center;
   font-weight: 700;
-  padding: 8px 0;
+  padding: 10px 12px;
   font-size: 0.9rem;
-  letter-spacing: 1px;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -26,23 +46,26 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 16px;
+  padding: 22px 16px 18px;
   text-align: center;
 }
 
 .team-flag {
-  width: 100px;
-  max-height: 80px;
+  width: 112px;
+  height: 78px;
   object-fit: contain;
   border-radius: 6px;
-  margin-bottom: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 83, 45, 0.1);
+  box-shadow: 0 10px 22px rgba(20, 83, 45, 0.12);
 }
 
 .team-name {
   font-size: 1.3rem;
   font-weight: 700;
-  margin: 4px 0;
+  margin: 4px 0 2px;
+  color: var(--ion-color-dark);
 }
 
 .team-coach {
@@ -53,13 +76,33 @@
 
 .ranking-badge {
   font-size: 0.85rem;
-  padding: 4px 10px;
+  padding: 6px 12px;
 }
 
 .card-footer-actions {
   display: flex;
   justify-content: space-between;
-  padding: 8px 12px 12px;
-  background: var(--ion-color-light);
-  gap: 6px;
+  padding: 12px;
+  background: rgba(240, 253, 244, 0.85);
+  border-top: 1px solid var(--app-border);
+  gap: 8px;
+}
+
+.card-footer-actions ion-button {
+  flex: 1;
+  min-height: 34px;
+}
+
+.card-footer-actions ion-button:last-child {
+  flex: 0 0 42px;
+}
+
+@media (max-width: 420px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-footer-actions {
+    flex-wrap: wrap;
+  }
 }

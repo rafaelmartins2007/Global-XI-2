@@ -71,15 +71,34 @@
    ===================================================== */
 @media (prefers-color-scheme: dark) {
   body {
-    --ion-background-color:       #052e16;
-    --ion-background-color-rgb:   5, 46, 22;
-    --ion-text-color:             #dcfce7;
-    --ion-text-color-rgb:         220, 252, 231;
-    --ion-card-background:        #0f3d22;
-    --ion-color-medium:           #86efac;
-    --ion-toolbar-background:     #14532d;
-    --ion-item-background:        #0f3d22;
-    --ion-tab-bar-background:     #0f3d22;
+    --ion-background-color:       #ffffff;
+    --ion-background-color-rgb:   255, 255, 255;
+    --ion-text-color:             #111827;
+    --ion-text-color-rgb:         17, 24, 39;
+    --ion-color-step-50:          #f9fafb;
+    --ion-color-step-100:         #f3f4f6;
+    --ion-color-step-150:         #e5e7eb;
+    --ion-color-step-200:         #d1d5db;
+    --ion-color-step-250:         #c7cbd1;
+    --ion-color-step-300:         #b6bbc3;
+    --ion-color-step-350:         #9ca3af;
+    --ion-color-step-400:         #8b929e;
+    --ion-color-step-450:         #7b8290;
+    --ion-color-step-500:         #6b7280;
+    --ion-color-step-550:         #5f6673;
+    --ion-color-step-600:         #4b5563;
+    --ion-color-step-650:         #414b59;
+    --ion-color-step-700:         #374151;
+    --ion-color-step-750:         #2f3744;
+    --ion-color-step-800:         #1f2937;
+    --ion-color-step-850:         #111827;
+    --ion-color-step-900:         #0f172a;
+    --ion-color-step-950:         #020617;
+    --ion-card-background:        #ffffff;
+    --ion-color-medium:           #4b5563;
+    --ion-toolbar-background:     #168a4f;
+    --ion-item-background:        #ffffff;
+    --ion-tab-bar-background:     #ffffff;
   }
 }
 
